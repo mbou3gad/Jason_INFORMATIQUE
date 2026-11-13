@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -14,6 +14,7 @@
   
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
   
   <style>
     /* Spécificités esthétiques et compléments visuels pour la page d'accueil */
@@ -759,7 +760,39 @@
           </div>
         </div>
       </div>
-    </div>
+    
+<div class="service-card fade-in-up stagger-1" id="service-office-home">
+          <div class="service-card-img" style="background:linear-gradient(135deg,#0078D4 0%,#004578 100%);">
+            <div style="display:flex;gap:8px;">
+              <div style="background:white;border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;color:#0078D4;">W</div>
+              <div style="background:#D83B01;border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;color:white;">X</div>
+              <div style="background:#D24726;border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:900;color:white;">P</div>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <span class="service-card-tag" style="background:rgba(0,120,212,.1);color:#0078D4;">Bureautique</span>
+            <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:8px;">Pack Microsoft Office</h3>
+            <p style="font-size:.85rem;color:var(--text-secondary);line-height:1.6;">Licence officielle Microsoft Office 365, 2019, 2021 ou 2024. Installation et activation sur place incluses.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+              <div style="background:var(--blue-light);border-radius:var(--radius-sm);padding:8px;text-align:center;">
+                <div style="font-size:.65rem;font-weight:700;color:var(--blue-primary);text-transform:uppercase;">Annuelle</div>
+                <div style="font-size:1rem;font-weight:900;color:var(--blue-primary);">65 000 FCFA</div>
+                <div style="font-size:.65rem;color:var(--text-muted);">Office 365 / an</div>
+              </div>
+              <div style="background:var(--blue-light);border:1.5px solid var(--blue-primary);border-radius:var(--radius-sm);padding:8px;text-align:center;">
+                <div style="font-size:.65rem;font-weight:700;color:var(--blue-primary);text-transform:uppercase;">A vie</div>
+                <div style="font-size:1rem;font-weight:900;color:var(--blue-primary);">85 000 FCFA</div>
+                <div style="font-size:.65rem;color:var(--text-muted);">2019 · 2021 · 2024</div>
+              </div>
+            </div>
+            <div class="service-card-meta" style="margin-top:12px;">
+              <span style="font-size:.78rem;color:var(--text-muted);">Activation le jour meme</span>
+              <a href="pages/services.html#pack-office" class="service-card-link">Commander &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+</div>
   </section>
 
   <!-- ============================================================
@@ -1160,17 +1193,15 @@
       <div class="founder-grid">
         <!-- Photo placeholder -->
         <div class="founder-photo-wrapper fade-in-up">
-          <div class="founder-photo">
-            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-            <div class="founder-photo-placeholder">
-              <strong style="color: white; display: block; font-size: 0.95rem;">Gad Jason MBOU</strong>
-              <span style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">(Photo officielle à fournir)</span>
-            </div>
+          <div class="founder-photo" style="padding:0;overflow:hidden;background:none;">
+            <img
+              src="assets/images/gad-jason-mbou.jpg"
+              alt="Gad Jason MBOU â€” Fondateur de Jason_INFORMATIQUE"
+              style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:inherit;display:block;"
+              loading="eager"
+            />
           </div>
-          <div class="founder-photo-badge">Fondateur & Consultant Lead</div>
+          <div class="founder-photo-badge">Fondateur &amp; Consultant Lead</div>
         </div>
 
         <!-- Contenu du fondateur -->
@@ -1208,28 +1239,34 @@
     <div class="container">
       <div class="publication-highlight fade-in-up">
         <!-- Couverture de livre placeholder -->
-        <div class="book-cover">
-          <div class="book-placeholder-icon">📖</div>
-          <div class="book-cover-title">Guide Pratique d'Informatique & Réseaux</div>
-          <div class="book-cover-author">Par Gad Jason MBOU</div>
-          <span style="font-size: 0.6rem; color: #93C5FD; margin-top: 6px;">Édition Technique</span>
+        <div class="book-cover" style="padding:0;overflow:hidden;background:none;border:none;box-shadow:0 12px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);">
+          <img
+            src="assets/images/couverture-livre.png"
+            alt="Curiosite de l'Enfance a l'Entrepreneuriat en Informatique - Gad Jason MBOU"
+            style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:inherit;"
+            loading="lazy"
+          />
         </div>
 
         <!-- Informations sur la publication -->
         <div class="publication-info">
-          <div class="publication-label">Ouvrage & Référence Technique</div>
-          <h2 class="publication-title">Manuel de Maintenance & d'Administration Réseau</h2>
+          <div class="publication-label">Ouvrage Â· TÃ©moignage &amp; Entrepreneuriat IT Â· 2025</div>
+          <h2 class="publication-title">CuriositÃ© de l'Enfance Ã  l'Entrepreneuriat en Informatique</h2>
+          <div style="color:#93C5FD;font-size:.95rem;font-weight:600;margin-bottom:4px;">Mon Parcours en Informatique</div>
+          <div style="color:rgba(255,255,255,.75);font-size:.85rem;margin-bottom:14px;">
+            Par <strong>Gad Jason MBOU</strong> â€” Fondateur de Jason_INFORMATIQUE &amp; Cofondateur de Kelasi2.0
+          </div>
+          <blockquote style="border-left:3px solid #3B82F6;padding:10px 16px;margin:0 0 16px;font-style:italic;color:rgba(255,255,255,.8);font-size:.88rem;background:rgba(59,130,246,.08);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+            Â« Entre deux erreurs, c'est la persÃ©vÃ©rance qui fait la diffÃ©rence. Â»
+            <cite style="display:block;font-style:normal;font-size:.75rem;color:rgba(255,255,255,.45);margin-top:5px;">â€” Gad Jason MBOU</cite>
+          </blockquote>
           <p class="publication-desc">
-            Un travail de synthèse méthodologique conçu pour les techniciens, les étudiants en génie informatique et les autodidactes désireux d'acquérir une méthode de diagnostic rigoureuse, étape par étape, éprouvée sur le terrain congolais.
+            Un rÃ©cit sincÃ¨re et inspirant retraÃ§ant le chemin de Gad Jason MBOU, de la curiositÃ© informatique de l'enfance jusqu'Ã  la crÃ©ation de Jason_INFORMATIQUE Ã  Brazzaville.
           </p>
           <div class="publication-actions">
-            <a href="pages/publications.html" class="btn btn-primary btn-sm">Découvrir la publication</a>
-            <a href="pages/contact.html" class="btn btn-outline btn-sm" style="color: white; border-color: rgba(255,255,255,0.3);">Se renseigner</a>
+            <a href="pages/publications.html" class="btn btn-primary btn-sm">DÃ©couvrir la publication</a>
+            <a href="pages/contact.html" class="btn btn-outline btn-sm" style="color:white;border-color:rgba(255,255,255,0.3);">Se renseigner</a>
           </div>
-          <div class="publication-placeholder-note">
-            * Note : Informations éditoriales détaillées et sommaire complet à compléter par l'auteur sur la page dédiée.
-          </div>
-        </div>
       </div>
     </div>
   </section>
