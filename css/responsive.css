@@ -1,0 +1,812 @@
+/* ============================================================
+   responsive.css — Jason_INFORMATIQUE
+   Expérience responsive complète :
+     - Très petits téléphones : <= 400px
+     - Téléphones             : <= 640px
+     - Tablettes portrait     : <= 768px / <= 950px
+     - Tablettes paysage / Petits laptops : <= 1180px
+     - Grands écrans          : >= 1440px
+     - Mode paysage mobile    : max-height: 500px
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════════
+   1. BASE GLOBALE & PRÉVENTION DES DÉBORDEMENTS
+   ══════════════════════════════════════════════════════════════ */
+
+html, body {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Empêche les enfants de grilles/flex de forcer un débordement horizontal */
+.grid > *,
+.hero-content > *,
+.shop-layout > *,
+.panier-grid > *,
+.contact-layout-grid > *,
+.guides-main-layout > *,
+.pack-office-grid > *,
+.about-founder-preview > *,
+.author-preview-grid > *,
+.founder-pub-grid > *,
+.contact-pro-grid > * {
+  min-width: 0;
+}
+
+img, video, iframe, svg {
+  max-width: 100%;
+}
+
+img, video, iframe {
+  height: auto;
+}
+
+/* Cibles tactiles confortables sur écrans tactiles */
+@media (hover: none) and (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 38px; }
+  .nav-search-btn,
+  .nav-cart-btn,
+  .theme-toggle,
+  .hamburger {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. COMPOSANTS DÉDIÉS — BASE DESKTOP (grilles extraites du HTML)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Pack Microsoft Office (services.html) */
+.pack-office-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 280px;
+}
+.pack-office-visual {
+  background: linear-gradient(135deg, #0078D4 0%, #004578 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+.pack-office-content {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 22px;
+}
+.pack-office-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+  margin-bottom: 16px;
+}
+.pack-office-tariffs,
+.office-home-tariffs,
+.office-boutique-tariffs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: auto;
+}
+.office-home-tariffs {
+  gap: 8px;
+  margin-top: 10px;
+}
+.office-boutique-tariffs {
+  gap: 8px;
+  margin: 10px 0;
+}
+
+/* À propos / Fondateur / Publications / Contact / Guides / Formations */
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.about-founder-preview {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.contact-pro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: center;
+}
+.founder-pub-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+.formation-modal-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.guides-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  align-items: start;
+}
+.guides-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.author-preview-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.hero-photo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding-top: 12px;
+}
+.hero-photo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .92);
+  font-size: .75rem;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. GRANDS ÉCRANS (>= 1480px) & LAPTOPS (1141px - 1479px)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1440px) {
+  .container { max-width: 1340px; }
+  .hero-content { gap: 72px; }
+}
+
+/* Laptops standards (1280px, 1366px, 1440px) : tous les 9 liens + actions sur 1 ligne sans coupure */
+@media (max-width: 1479px) and (min-width: 1141px) {
+  .nav-wrapper { padding: 0 16px; gap: 8px; }
+  .nav-logo-sub { display: none; }
+  .nav-logo-text { font-size: 1rem; }
+  .nav-menu { margin-left: 6px; gap: 1px; }
+  .nav-link { padding: 7px 8px; font-size: .8rem; gap: 3px; }
+  .nav-right { gap: 5px; }
+  .nav-search-btn, .nav-cart-btn, .theme-toggle { width: 32px; height: 32px; }
+  .btn-connexion { padding: 6px 10px; font-size: .78rem; white-space: nowrap; }
+  .btn-devis { padding: 7px 11px; font-size: .78rem; }
+}
+
+/* Tablettes paysage / Fenêtres moyennes (951px - 1140px) : menu complet sur 2e rangée visible */
+@media (max-width: 1140px) and (min-width: 951px) {
+  .nav-wrapper {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 16px 10px;
+    row-gap: 6px;
+  }
+  .nav-logo-sub { display: none; }
+  .nav-menu {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: center;
+    margin-left: 0;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 2px 4px;
+  }
+  .nav-link { padding: 6px 9px; font-size: .82rem; }
+  .btn-connexion { padding: 6px 11px; font-size: .8rem; white-space: nowrap; }
+  .btn-devis { padding: 7px 12px; font-size: .8rem; }
+
+  .hero { padding-top: 122px; }
+  .page-hero { padding-top: 132px; }
+  .services-filter-nav { top: 106px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. AJUSTEMENTS HERO / DROPDOWNS (<= 1180px)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1180px) {
+  .dropdown-wide {
+    min-width: min(560px, calc(100vw - 32px));
+  }
+
+  /* Évite que les badges flottants du hero débordent sur laptops 1024px */
+  .hero-content { gap: 36px; }
+  .floating-badge-2 { left: 10px; bottom: 16px; }
+  .floating-badge-3 { right: 10px; top: auto; bottom: 70px; }
+  .terminal { font-size: .76rem; padding: 16px; overflow-x: auto; }
+}
+
+@media (min-width: 641px) {
+  .filter-btn-group { flex-wrap: wrap; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. TABLETTES PORTRAIT & GRANDS MOBILES (<= 950px)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 950px) {
+  /* Navigation mobile */
+  .nav-wrapper { padding: 0 16px; height: 60px; }
+  .nav-menu { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu {
+    display: block;
+    top: 60px;
+    padding: 18px 16px 84px;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .mobile-menu.open {
+    transform: translateX(0) !important;
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav-right .btn-devis { display: none; }
+  .nav-logo-text { font-size: 1rem; }
+
+  /* Sticky sub-nav services alignée au header 60px */
+  .services-filter-nav { top: 60px !important; padding: 12px 0 !important; }
+  .service-section { scroll-margin-top: 125px !important; padding: 44px 0 16px !important; }
+
+  /* Hero */
+  .hero { min-height: auto; padding: 88px 0 48px; }
+  .hero-content { grid-template-columns: 1fr; gap: 32px; padding: 24px 0; }
+  .hero-visual { display: block; max-width: 640px; margin: 0 auto; width: 100%; margin-top: 0; }
+  .hero-title { font-size: clamp(1.9rem, 5vw, 2.7rem); }
+  .hero-ctas { flex-wrap: wrap; gap: 10px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+
+  /* Sections & Conteneurs */
+  .container { padding: 0 20px; }
+  .section { padding: 56px 0; }
+  .section-lg { padding: 72px 0; }
+  .section-title { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+  .page-hero { padding: 92px 0 48px; }
+
+  /* Grilles standards */
+  .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-auto-fill-280 { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+  /* Processus / Pourquoi nous / Fondateur / Publication */
+  .process-steps { grid-template-columns: 1fr 1fr !important; gap: 20px; }
+  .process-steps::before { display: none; }
+  .why-us-grid { grid-template-columns: 1fr !important; gap: 32px; }
+  .founder-grid { grid-template-columns: 1fr !important; text-align: center; gap: 28px; }
+  .founder-photo { margin: 0 auto; }
+  .founder-skills,
+  .founder-links { justify-content: center; }
+
+  .publication-highlight {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    padding: 32px 24px;
+    gap: 28px;
+  }
+  .book-cover { margin: 0 auto; max-width: 200px; }
+  .publication-actions { justify-content: center; }
+
+  /* Pack Office (services.html) */
+  .pack-office-grid { grid-template-columns: 1fr; }
+  .pack-office-visual {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 28px 20px;
+  }
+
+  /* Boutique (boutique.html) */
+  .shop-layout { grid-template-columns: 1fr !important; gap: 24px; }
+  .shop-sidebar {
+    position: static !important;
+    top: auto !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .shop-sidebar .sidebar-widget {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .shop-sidebar .highlight-box { grid-column: 1 / -1; margin-top: 0 !important; }
+  .product-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 18px; }
+  .panier-grid { grid-template-columns: 1fr !important; gap: 24px; }
+
+  /* Guides (guides.html) */
+  .guides-main-layout { grid-template-columns: 1fr !important; gap: 28px; }
+
+  /* Contact & À propos & Fondateur */
+  .contact-layout-grid { grid-template-columns: 1fr !important; gap: 28px; }
+  .contact-pro-grid { grid-template-columns: 1fr !important; gap: 28px; }
+  .founder-pub-grid { grid-template-columns: 1fr !important; gap: 20px; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 32px; }
+
+  /* Admin & Espace Client (sidebar tiroir) */
+  .admin-layout { display: block; }
+  .admin-sidebar {
+    transform: translateX(-100%);
+    position: fixed !important;
+    height: 100vh;
+    top: 0; left: 0;
+    z-index: 1000;
+    width: 260px !important;
+  }
+  .admin-sidebar.open { transform: translateX(0); box-shadow: var(--shadow-xl); }
+  .admin-main { margin-left: 0 !important; }
+  .admin-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 999;
+  }
+  .admin-overlay.show { display: block; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. TABLETTES ÉTROITES (<= 768px)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .about-founder-preview {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    gap: 24px !important;
+  }
+  .about-founder-preview .founder-photo {
+    margin: 0 auto;
+  }
+  .about-founder-preview div[style*="flex"] {
+    justify-content: center;
+  }
+
+  .author-preview-grid {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    gap: 20px !important;
+  }
+  .author-preview-grid > div:first-child {
+    margin: 0 auto;
+  }
+
+  .auth-container {
+    flex-direction: column !important;
+    margin: 16px !important;
+    min-height: auto !important;
+    border-radius: var(--radius-lg) !important;
+  }
+  .auth-split-left { display: none !important; }
+  .auth-split-right {
+    padding: 32px 24px !important;
+    width: 100% !important;
+  }
+
+  /* Barre de recherche Hero */
+  .search-bar-big input { font-size: .92rem; padding: 14px 16px; }
+  .search-bar-big button { padding: 0 18px; font-size: .85rem; }
+
+  /* Formations stat strip */
+  .stat-strip-item {
+    min-width: 50% !important;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .stat-strip-item:nth-child(2n) { border-right: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. TÉLÉPHONES (<= 640px)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  :root { font-size: 15px; }
+
+  /* Header mobile épuré : pas de chevauchement */
+  .nav-right { gap: 4px; }
+  .nav-right .btn-connexion { display: none; }
+  .nav-right .btn-ghost { font-size: .78rem; padding: 6px 10px; }
+  .nav-logo-icon { width: 34px; height: 34px; font-size: .95rem; }
+  .nav-logo-text { font-size: .95rem; }
+
+  /* Menu mobile liens & CTA */
+  .mobile-nav-link {
+    padding: 13px 14px;
+    font-size: .98rem;
+  }
+  .mobile-menu-actions,
+  .mobile-cta {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mobile-menu-actions .btn,
+  .mobile-cta .btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  /* Conteneurs & Sections */
+  .container, .container-sm, .container-lg { padding: 0 16px; }
+  .section { padding: 42px 0; }
+  .section-sm { padding: 32px 0; }
+  .section-lg { padding: 54px 0; }
+  .section-header { margin-bottom: 28px; }
+  .section-title { font-size: clamp(1.32rem, 5.2vw, 1.8rem); }
+  .section-desc, .section-subtitle { font-size: .86rem; }
+
+  /* Page Hero interne */
+  .page-hero { padding: 84px 0 36px !important; }
+  .page-hero h1 { font-size: clamp(1.4rem, 6vw, 1.95rem); }
+  .page-hero p { font-size: .88rem; }
+  .breadcrumb { font-size: .76rem; flex-wrap: wrap; gap: 4px; margin-bottom: 18px; }
+
+  /* Hero Accueil */
+  .hero { padding: 78px 0 36px; }
+  .hero-badge { font-size: .7rem; padding: 5px 12px; }
+  .hero-title { font-size: clamp(1.65rem, 7.2vw, 2.2rem); line-height: 1.18; }
+  .hero-subtitle { font-size: .95rem; margin: 12px 0 14px; }
+  .hero-text { font-size: .88rem; margin-bottom: 24px; }
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+  .hero-stat-value { font-size: 1.45rem; }
+  .hero-stat-label { font-size: .72rem; }
+
+  /* Barre de recherche Accueil */
+  .search-section { padding: 34px 0; }
+  .search-bar-big { flex-direction: column; border-radius: var(--radius-md); }
+  .search-bar-big input { font-size: 16px; padding: 14px 16px; }
+  .search-bar-big button { width: 100%; padding: 12px 16px; justify-content: center; }
+
+  /* Grilles sur téléphone */
+  .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3,
+  .grid-2,
+  .grid-auto-fill-280 { grid-template-columns: 1fr !important; gap: 14px; }
+
+  /* Cartes */
+  .card-body, .card-header, .card-footer { padding: 18px; }
+  .about-stats-card,
+  .about-founder-card,
+  .contact-pro-card,
+  .founder-pub-card,
+  .author-preview-card { padding: 22px 18px !important; }
+  .contact-pro-form-box { padding: 20px 16px !important; }
+  .future-pub-card { padding: 22px 18px; }
+  .mission-vision-card { padding: 24px 18px; }
+  .value-card { padding: 20px 18px; }
+
+  .category-card { padding: 18px 14px; }
+  .category-card-icon { width: 48px; height: 48px; margin-bottom: 10px; }
+  .category-card-title { font-size: .88rem; }
+  .category-card-desc { font-size: .76rem; }
+
+  .service-card-img { height: 145px; }
+  .service-card-top { padding: 18px 18px 12px; }
+  .service-card-body { padding: 14px 18px 18px; }
+  .service-card-footer { padding: 14px 18px; flex-wrap: wrap; gap: 10px; }
+  .service-card-price { font-size: 1rem; }
+
+  .pack-office-content { padding: 20px 18px; }
+  .pack-office-features { grid-template-columns: 1fr; gap: 6px; }
+
+  .formation-card-header { padding: 18px; }
+  .formation-card-title { font-size: 1rem; }
+  .formation-card-body { padding: 16px; }
+  .formation-grid { grid-template-columns: 1fr !important; gap: 14px; }
+  .formation-modal-header { padding: 22px 18px; }
+  .formation-modal-body { padding: 18px; }
+  .formation-modal-cols { grid-template-columns: 1fr; gap: 16px; }
+
+  .guide-card { flex-direction: column; gap: 10px; padding: 16px; }
+  .guide-card-icon { width: 42px; height: 42px; }
+  .featured-guide-box { padding: 22px 18px !important; gap: 20px !important; }
+  .toc-list { grid-template-columns: 1fr !important; }
+  .step-header { padding: 14px 16px !important; }
+  .step-body { padding: 16px !important; }
+  .code-snippet-box { padding: 38px 12px 12px !important; font-size: .78rem !important; }
+
+  /* Formulaires (taille 16px pour éviter le zoom auto sur iOS) */
+  .form-row { grid-template-columns: 1fr !important; gap: 0; }
+  .form-input, .form-select, .form-textarea {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-label { font-size: .84rem; }
+  form .btn-primary[type="submit"],
+  form button[type="submit"].btn-lg {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+  .radio-label { padding: 10px 8px; font-size: .85rem; }
+
+  /* Page Réparation */
+  .repair-steps {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 4px;
+    margin-bottom: 24px;
+    padding-bottom: 4px;
+  }
+  .repair-step-tab {
+    min-width: 108px;
+    padding: 10px 8px;
+    font-size: .75rem;
+    flex-shrink: 0;
+  }
+  .device-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+  .device-card { padding: 16px 10px; }
+  .device-card-icon { width: 46px; height: 46px; }
+  .device-card-name { font-size: .82rem; }
+  .problem-chips-grid { gap: 8px; }
+  .problem-chip { padding: 8px 12px; font-size: .8rem; }
+  .ticket-track { gap: 6px; }
+  .ticket-track-item { gap: 12px; padding-bottom: 18px; }
+
+  /* Page Boutique */
+  .shop-sidebar {
+    grid-template-columns: 1fr !important;
+    padding: 18px 16px;
+    gap: 18px;
+  }
+  .shop-topbar {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .shop-sort-select { width: 100%; }
+  .product-grid { grid-template-columns: 1fr !important; gap: 16px; }
+  .product-card-img { height: 175px; }
+  .product-card-actions { flex-direction: row; gap: 8px; }
+  .product-card-actions .btn-whatsapp { flex: 0 0 auto; padding: 9px 14px; }
+
+  /* Panier Drawer en bottom-sheet fluide sur mobile */
+  #cart-sidebar {
+    width: 100% !important;
+    max-width: 100% !important;
+    right: 0 !important;
+    left: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    height: auto !important;
+    max-height: 85vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    transform: translateY(105%) !important;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  #cart-sidebar.open {
+    transform: translateY(0) !important;
+    right: 0 !important;
+  }
+  .panier-table-card, .panier-form-card { padding: 20px 16px !important; }
+  .panier-table th:nth-child(2),
+  .panier-table td:nth-child(2) { display: none; }
+
+  /* Services & Formations filtres */
+  .filter-btn-group { gap: 8px; }
+  .filter-btn { padding: 8px 14px; font-size: .78rem; }
+  .filter-tabs { gap: 6px; }
+  .filter-tab { padding: 7px 13px; font-size: .78rem; }
+  .section-headline { flex-direction: column; align-items: flex-start !important; gap: 10px; }
+
+  /* Contact & À propos */
+  .contact-info-card { padding: 20px 16px; }
+  .styled-map-container { height: 210px; }
+  .timeline-container { padding-left: 24px; }
+  .timeline-dot-marker { left: -23px; width: 16px; height: 16px; }
+  .timeline-card-content { padding: 16px; }
+
+  /* Processus & Pourquoi nous & Fondateur */
+  .process-steps { grid-template-columns: 1fr !important; gap: 14px; }
+  .process-step {
+    display: flex;
+    flex-direction: row !important;
+    align-items: flex-start;
+    text-align: left !important;
+    gap: 14px;
+  }
+  .process-step-num {
+    min-width: 46px; min-height: 46px;
+    width: 46px; height: 46px;
+    margin: 0;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .why-us-features { grid-template-columns: 1fr !important; gap: 12px; }
+  .why-feature { padding: 14px; }
+
+  .founder-section { padding: 52px 0; }
+  .founder-name { font-size: 1.5rem; }
+  .founder-photo { width: 180px !important; height: 210px !important; }
+  .publication-highlight { padding: 24px 16px !important; gap: 20px !important; }
+  .publication-title { font-size: 1.3rem !important; }
+
+  /* CTA Section */
+  .cta-section { padding: 48px 0; }
+  .cta-title { font-size: clamp(1.35rem, 5.2vw, 1.9rem); }
+  .cta-desc { font-size: .9rem; margin-bottom: 24px; }
+  .cta-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+  .cta-actions .btn { width: 100%; justify-content: center; }
+
+  /* Modals en bottom sheet tactile */
+  .modal-overlay { padding: 0 !important; align-items: flex-end !important; }
+  .modal {
+    max-height: 92vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-y: auto;
+  }
+  .modal-header { padding: 16px 18px; }
+  .modal-body { padding: 16px 18px; }
+  .modal-footer { padding: 12px 18px; flex-wrap: wrap; }
+  .modal::before {
+    content: '';
+    display: block;
+    width: 40px; height: 4px;
+    background: var(--border-color);
+    border-radius: 99px;
+    margin: 10px auto 0;
+  }
+
+  /* Footer */
+  footer { padding-top: 44px; }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 26px; margin-bottom: 32px; }
+  .footer-bottom {
+    flex-direction: column !important;
+    gap: 10px;
+    text-align: center;
+    padding: 16px;
+  }
+  .footer-bottom-links { flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+  /* Boutons flottants & Chatbot */
+  .whatsapp-float { bottom: 20px; right: 14px; width: 48px; height: 48px; }
+  .chatbot-float  { bottom: 78px; right: 14px; width: 46px; height: 46px; }
+  .scroll-top     { bottom: 136px; right: 16px; width: 38px; height: 38px; }
+
+  .chatbot-panel {
+    width: calc(100vw - 28px) !important;
+    max-height: 70vh;
+    bottom: 132px !important;
+    right: 14px !important;
+    left: 14px !important;
+  }
+
+  .cookie-banner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+  .cookie-actions { width: 100%; }
+  .cookie-actions .btn { flex: 1; justify-content: center; }
+
+  /* Toasts */
+  #toast-container { top: 70px; right: 12px; left: 12px; }
+  .toast { min-width: 0; max-width: 100%; width: 100%; }
+
+  /* Recherche Overlay */
+  .search-overlay { padding-top: 40px; }
+  .search-box { padding: 0 14px; }
+  .search-input { font-size: 16px; padding: 14px 44px 14px 46px; }
+  .search-icon-input { left: 26px; }
+  .search-close { right: 26px; }
+  .search-suggestions { margin: 10px 14px 0; max-width: calc(100vw - 28px); }
+
+  /* Admin & Espace Client mobile */
+  .admin-topbar,
+  .client-topbar { padding: 0 14px !important; height: 58px !important; }
+  .admin-page-title,
+  #client-topbar-title {
+    font-size: .95rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 190px;
+  }
+  .admin-content,
+  .client-content { padding: 16px 14px 36px !important; }
+  .notifications-dropdown {
+    position: fixed !important;
+    top: 64px !important;
+    left: 14px !important;
+    right: 14px !important;
+    width: auto !important;
+  }
+  .stat-card { padding: 16px; }
+  .stat-card-value { font-size: 1.55rem; }
+  .data-table { min-width: 580px; font-size: .82rem; }
+  .data-table th, .data-table td { padding: 10px 12px; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   8. TRÈS PETITS TÉLÉPHONES (<= 400px — ex: iPhone SE / 320px-375px)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 400px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  .hero-title { font-size: 1.5rem; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .btn-xl { padding: 14px 20px; font-size: .95rem; }
+
+  .device-grid { grid-template-columns: 1fr !important; }
+  .pack-office-tariffs,
+  .office-home-tariffs,
+  .office-boutique-tariffs,
+  .about-stats-grid,
+  .account-type-selector {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stat-strip-item { min-width: 100% !important; border-right: none; }
+  .auth-split-right { padding: 24px 16px !important; }
+  .auth-container { margin: 8px !important; }
+
+  .preloader-letters { gap: 4px; }
+  .preloader-letter { font-size: clamp(2.2rem, 10vw, 3.2rem); }
+  .preloader-tagline { font-size: .72rem; }
+
+  .client-topbar div[style*="Mode Démo"] { display: none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   9. TÉLÉPHONES EN MODE PAYSAGE (hauteur réduite)
+   ══════════════════════════════════════════════════════════════ */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: auto; padding: 72px 0 32px; }
+  .modal { max-height: 94vh; }
+  .chatbot-panel { max-height: 75vh; bottom: 76px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   10. IMPRESSION
+   ══════════════════════════════════════════════════════════════ */
+
+@media print {
+  #preloader, #header, .nav-wrapper, .hamburger, .mobile-menu,
+  .whatsapp-float, .chatbot-float, .chatbot-panel,
+  .scroll-top, .cookie-banner, #toast-container { display: none !important; }
+  body { font-size: 12pt; }
+  .container, .container-sm, .container-lg { max-width: 100%; padding: 0; }
+  .page-hero { background: none !important; color: #000 !important; padding: 20pt 0; }
+  a { text-decoration: underline; }
+}
