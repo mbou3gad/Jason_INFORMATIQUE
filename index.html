@@ -13,6 +13,7 @@
   <meta property="og:url" content="https://jason-informatique.cg">
   
   <!-- Main Stylesheet -->
+    <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/responsive.css">
   
@@ -174,7 +175,7 @@
   <header id="header">
     <nav class="nav-wrapper" aria-label="Navigation principale">
       <a href="index.html" class="nav-logo" title="Accueil Jason_INFORMATIQUE">
-        <div class="nav-logo-icon" aria-hidden="true">JI</div>
+        <div class="nav-logo-icon" aria-hidden="true"><img src="assets/images/logo.jpg" alt="Logo Jason_INFORMATIQUE"></div>
         <div>
           <div class="nav-logo-text"><span>Jason_</span>INFORMATIQUE</div>
           <div class="nav-logo-sub">Solutions informatiques</div>
@@ -321,7 +322,7 @@
   <div class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
     <div class="mobile-menu-header">
       <div class="nav-logo">
-        <div class="nav-logo-icon">JI</div>
+        <div class="nav-logo-icon"><img src="assets/images/logo.jpg" alt="Logo Jason_INFORMATIQUE"></div>
         <div>
           <div class="nav-logo-text"><span>Jason_</span>INFORMATIQUE</div>
           <div class="nav-logo-sub">Solutions informatiques</div>
@@ -440,60 +441,30 @@
           </div>
         </div>
 
-        <!-- Colonne droite : visual interactif & terminal -->
+        <!-- Colonne droite : photo de l'équipe Jason_INFORMATIQUE -->
         <div class="hero-visual">
-          <div class="hero-visual-card">
-            <!-- Badges flottants -->
-            <div class="floating-badge floating-badge-1">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>Diagnostic Express 30 min</span>
+          <div class="hero-visual-card" style="padding: 12px;">
+            <div style="border-radius: var(--radius-lg); overflow: hidden; position: relative; background: #0D1117;">
+              <img
+                src="assets/images/equipe-hero.jpg"
+                alt="L'équipe Jason_INFORMATIQUE à Brazzaville"
+                style="width: 100%; height: auto; display: block;"
+                loading="eager"
+              >
             </div>
-            <div class="floating-badge floating-badge-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>Cybersécurité & Réseaux Pro</span>
-            </div>
-            <div class="floating-badge floating-badge-3">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Atelier à Mpila, Brazzaville</span>
-            </div>
-
-            <!-- Terminal animé -->
-            <div class="terminal" aria-label="Terminal de démonstration technique">
-              <div class="terminal-header">
-                <span class="terminal-dot terminal-dot-red"></span>
-                <span class="terminal-dot terminal-dot-yellow"></span>
-                <span class="terminal-dot terminal-dot-green"></span>
-                <span style="margin-left: 10px; font-size: 0.72rem; color: #64748B;">jason@brazzaville-core:~</span>
-              </div>
-              <div class="terminal-body" id="terminal-body">
-                <div class="terminal-line">
-                  <span class="terminal-prompt">admin@jason-inf:~$</span>
-                  <span class="terminal-cmd"> jason-core --status --location "Mpila, Brazzaville"</span>
-                </div>
-                <div class="terminal-line-code">
-                  <span class="code-ok">[OK]</span> <span class="code-val">Serveur d'assistance : Actif & Connecté</span>
-                </div>
-                <div class="terminal-line-code">
-                  <span class="code-ok">[OK]</span> <span class="code-val">Banc de diagnostic électronique : Prêt</span>
-                </div>
-                <div class="terminal-line-code">
-                  <span class="code-ok">[OK]</span> <span class="code-val">Gestionnaire de parc réseau : 100% opérationnel</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 8px;">
-                  <span class="terminal-prompt">admin@jason-inf:~$</span>
-                  <span class="terminal-cmd"> ./check-security-protocols.sh</span>
-                </div>
-                <div class="terminal-line-code">
-                  <span class="code-warn">[AUDIT]</span> <span class="code-val">Pare-feu & chiffrement SSL : Strict mode validé</span>
-                </div>
-                <div class="terminal-line" style="margin-top: 8px;">
-                  <span class="terminal-prompt">admin@jason-inf:~$</span>
-                  <span class="terminal-cmd" id="typed-cmd">echo "Bienvenue chez Jason_INFORMATIQUE"</span><span class="terminal-cursor"></span>
-                </div>
-                <div class="terminal-line-code" id="typed-output" style="color: #38BDF8; font-weight: 600; margin-top: 4px;">
-                  &gt; Solutions fiables et certifiées pour vos systèmes.
-                </div>
-              </div>
+            <div class="hero-photo-bar">
+              <span class="hero-photo-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Diagnostic Express 30 min
+              </span>
+              <span class="hero-photo-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Cybersécurité &amp; Réseaux Pro
+              </span>
+              <span class="hero-photo-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mpila, Brazzaville
+              </span>
             </div>
           </div>
         </div>
@@ -773,7 +744,7 @@
             <span class="service-card-tag" style="background:rgba(0,120,212,.1);color:#0078D4;">Bureautique</span>
             <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:8px;">Pack Microsoft Office</h3>
             <p style="font-size:.85rem;color:var(--text-secondary);line-height:1.6;">Licence officielle Microsoft Office 365, 2019, 2021 ou 2024. Installation et activation sur place incluses.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+            <div class="office-home-tariffs">
               <div style="background:var(--blue-light);border-radius:var(--radius-sm);padding:8px;text-align:center;">
                 <div style="font-size:.65rem;font-weight:700;color:var(--blue-primary);text-transform:uppercase;">Annuelle</div>
                 <div style="font-size:1rem;font-weight:900;color:var(--blue-primary);">65 000 FCFA</div>
@@ -1442,7 +1413,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-logo">
-            <div class="footer-logo-icon">JI</div>
+            <div class="footer-logo-icon"><img src="assets/images/logo.jpg" alt="Logo Jason_INFORMATIQUE"></div>
             <div>
               <div style="font-weight:800;color:white;font-size:1rem"><span style="color:#38BDF8">Jason_</span>INFORMATIQUE</div>
               <div style="font-size:.65rem;color:rgba(255,255,255,.4);letter-spacing:1px">SOLUTIONS INFORMATIQUES</div>
@@ -1668,5 +1639,7 @@
       setTimeout(typeSequence, 3200);
     })();
   </script>
+  <!-- Envoi direct par email — Web3Forms (jasoninformatique7@gmail.com) -->
+  <script src="js/email-forms.js"></script>
 </body>
 </html>
